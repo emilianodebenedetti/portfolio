@@ -72,13 +72,12 @@ const PROJECTS = [
     {
         title: 'MG Logística',
         description: 'App que permite crear, modificar o eliminar viajes de camiones, donde el administrador los visualiza filtrando por chofer, fecha y cliente, hay roles para administrador y chofer',
-        link: 'https://my-weather-app-sable.vercel.app/',
         github:'https://github.com/emilianodebenedetti/mg-logistica',
         image: '/projectsimage/mg-logistica.webp',
         tags: [TAGS.JavaScript, TAGS.ReactJs, TAGS.Tailwind, TAGS.NodeJs, TAGS.ViteJs]
     }
 ]
----s
+---
 <div class="flex flex-col gap-y-16">
     {       
         PROJECTS.map(({ title, description, tags, image, link, github }) => (
@@ -87,12 +86,14 @@ const PROJECTS = [
                     <div class="flex justify-between items-center mb-2 md:mb-4">
                         <h3 class="text-lg sm:text-2xl font-semibold text-grey-600 m-2">{title}</h3>
                         <div class="flex gap-1 md:gap-4">
-                            <a href={github} target="_blank" class="flex items-center md:gap-1 px-4 py-2 text-sm text-white rounded-lg border border-white/20 hover:bg-teal-600/80 hover-transition hover:shadow-md hover:shadow-white/20 transition">
-                                <GitHubIcon class="size-3 sm:size-5">
+                            <a href={github} target="_blank" aria-label={`Ver repositorio de ${title} en GitHub`} class="flex items-center md:gap-1 px-4 py-2 text-sm text-white rounded-lg border border-white/20 hover:bg-teal-600/80 hover-transition hover:shadow-md hover:shadow-white/20 transition">
+                                <GitHubIcon class="size-3 sm:size-5" />
                             </a>
-                            <a href={link} target="_blank" class="flex items-center md:gap-1 px-4 py-2 text-sm text-white rounded-lg border border-white/20 hover:bg-teal-600/80 hover-transition hover:shadow-md hover:shadow-white/20 transition">
-                                <WatchPage class="size-3 sm:size-5">
-                            </a>
+                            {link && (
+                                <a href={link} target="_blank" aria-label={`Ver demo de ${title}`} class="flex items-center md:gap-1 px-4 py-2 text-sm text-white rounded-lg border border-white/20 hover:bg-teal-600/80 hover-transition hover:shadow-md hover:shadow-white/20 transition">
+                                    <WatchPage class="size-3 sm:size-5" />
+                                </a>
+                            )}
                         </div>
                     </div>
                     <p class="text-sm md:text-lg mb-4 text-pretty text-white/80">{description}</p>
@@ -111,4 +112,4 @@ const PROJECTS = [
             </article>
         ))
     }
-<sdiv/>
+</div>
